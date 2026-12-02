@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fumi Añá - Elegguá y Shangó | Domingo 6 de Diciembre</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Fondo animado de partículas de fuego y luz -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- Pantalla de Apertura Ceremonial -->
+    <div id="openingOverlay" class="opening-overlay">
+        <div class="envelope-card">
+            <div class="seal-ring">
+                <div class="wax-seal" id="openBtn" title="Tocar para abrir invitación">
+                    <span class="seal-letters">E &amp; S</span>
+                    <span class="seal-sub">ABRIR</span>
+                </div>
+            </div>
+            <p class="overlay-subtitle">INVITACIÓN SAGRADA</p>
+            <h1 class="overlay-title">Fumi Añá</h1>
+            <p class="overlay-orishas">En honor a Elegguá y Shangó</p>
+            <button id="openBtnText" class="btn-open-invite">
+                ✨ Abrir Invitación
+            </button>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal de la Invitación -->
+    <main id="mainInvitation" class="invitation-wrapper hidden">
+        <article class="invite-card">
+
+            <!-- Cabecera Dual Elegguá (Negro/Rojo) & Shangó (Rojo/Blanco) -->
+            <header class="hero-header">
+                <div class="crown-badge">⚡ TOQUE DE TAMBOR SAGRADO ⚡</div>
+                <h1 class="main-title">Fumi Añá</h1>
+                <p class="subtitle-orishas">En honor a <span>Elegguá</span> y <span>Shangó</span></p>
+                <div class="gold-divider">
+                    <span></span><i class="diamond">◆</i><span></span>
+                </div>
+            </header>
+
+            <!-- Galería Interactiva 3D de los Orishas -->
+            <section class="orishas-showcase">
+                <div class="orisha-panel eleggua-panel tilt-card">
+                    <div class="orisha-frame">
+                        <img src="eleggua.jpeg" alt="Elegguá" class="orisha-photo" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80'">
+                        <div class="orisha-glow eleggua-glow"></div>
+                    </div>
+                    <div class="orisha-caption">
+                        <span class="beads eleggua-beads">● ● ● ● ●</span>
+                        <h2>Elegguá</h2>
+                        <p>Dueño de los caminos</p>
+                    </div>
+                </div>
+
+                <div class="orisha-panel shango-panel tilt-card">
+                    <div class="orisha-frame">
+                        <img src="shango.jpeg" alt="Shangó" class="orisha-photo" onerror="this.src='https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=600&q=80'">
+                        <div class="orisha-glow shango-glow"></div>
+                    </div>
+                    <div class="orisha-caption">
+                        <span class="beads shango-beads">● ○ ● ○ ●</span>
+                        <h2>Shangó</h2>
+                        <p>Rey del trueno y el tambor</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mensaje Ceremonial -->
+            <section class="ceremonial-message">
+                <p>
+                    Con la bendición de nuestros Orishas, tenemos el honor de invitarte a compartir, celebrar y rendir homenaje en este sagrado toque de <strong>Fumi Añá</strong>.
+                </p>
+            </section>
+
+            <!-- Fecha, Hora y Cuenta Regresiva en Vivo -->
+            <section class="datetime-section">
+                <div class="date-pill">
+                    <div class="date-item">
+                        <span class="label">FECHA</span>
+                        <strong class="value">Domingo 6 de Diciembre</strong>
+                    </div>
+                    <div class="vertical-sep"></div>
+                    <div class="date-item">
+                        <span class="label">HORA</span>
+                        <strong class="value">10:00 AM</strong>
+                    </div>
+                </div>
+
+                <div class="countdown-box" id="countdown">
+                    <div class="time-unit">
+                        <span id="days">00</span>
+                        <small>Días</small>
+                    </div>
+                    <div class="time-sep">:</div>
+                    <div class="time-unit">
+                        <span id="hours">00</span>
+                        <small>Horas</small>
+                    </div>
+                    <div class="time-sep">:</div>
+                    <div class="time-unit">
+                        <span id="minutes">00</span>
+                        <small>Min</small>
+                    </div>
+                    <div class="time-sep">:</div>
+                    <div class="time-unit">
+                        <span id="seconds">00</span>
+                        <small>Seg</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ubicación y Referencia Visual del Local -->
+            <section class="location-section">
+                <div class="section-heading">
+                    <span>📍</span>
+                    <h3>Ubicación del Evento</h3>
+                </div>
+
+                <div class="address-card">
+                    <p class="address-main">
+                        <strong>Av. Este 14 con esquina El Muerto</strong>, a dos cuadras de Puente Hierro, donde está el <strong>Restaurant Gallegos</strong>; justo al frente queda <strong>El Choleo VIP Restaurante</strong>.
+                    </p>
+
+                    <div class="venue-photo-wrapper">
+                        <img src="choleo.jpeg" alt="Fachada El Choleo VIP Restaurante" class="venue-photo" onerror="this.parentElement.style.display='none'">
+                        <span class="venue-tag">Referencia: El Choleo VIP Restaurante</span>
+                    </div>
+
+                    <a href="https://maps.app.goo.gl/iWNpidBEQwjosdUGA" target="_blank" rel="noopener noreferrer" class="btn-maps">
+                        <span>🗺️</span> Ver ubicación exacta en Google Maps
+                    </a>
+                </div>
+            </section>
+
+            <!-- Confirmación de Asistencia por WhatsApp -->
+            <section class="rsvp-section">
+                <div class="section-heading">
+                    <span>🥁</span>
+                    <h3>Confirmar Asistencia</h3>
+                </div>
+                <p class="rsvp-desc">Ingresa tu nombre y apellido para enviar tu confirmación por WhatsApp:</p>
+
+                <form id="rsvpForm" class="rsvp-form">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" placeholder="Ej. Carlos" required autocomplete="given-name">
+                        </div>
+                        <div class="input-group">
+                            <label for="apellido">Apellido</label>
+                            <input type="text" id="apellido" placeholder="Ej. Mendoza" required autocomplete="family-name">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-rsvp">
+                        Confirmar por WhatsApp
+                    </button>
+                </form>
+
+                <!-- Pase Ceremonial VIP generado al confirmar -->
+                <div id="vipPass" class="vip-pass hidden">
+                    <div class="pass-header">
+                        <span>✨ PASE CONFIRMADO • FUMI AÑÁ ✨</span>
+                    </div>
+                    <div class="pass-body">
+                        <p class="pass-welcome">¡Ashé! Se preparó tu confirmación para,</p>
+                        <h4 id="passGuestName">Invitado</h4>
+                        <div class="pass-meta">
+                            <span>📅 Dom 6 Dic • 10:00 AM</span>
+                            <span>📍 Av. Este 14 / El Choleo VIP</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pie de página -->
+            <footer class="invite-footer">
+                <p>¡Que la bendición de Elegguá y Shangó nos acompañe siempre! • Ashé</p>
+            </footer>
+
+        </article>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
